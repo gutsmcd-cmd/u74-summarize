@@ -4,7 +4,7 @@ import { readFile, splitChapters, type Doc } from './parse'
 import { summarize, type Mode, type OutLang } from './summarize'
 import { loadModel, hasWebGPU, isMock, GEMINI_KEY, type Engine } from './llm'
 
-let lang: Lang = (localStorage.getItem('u74-lang') as Lang) || (navigator.language.startsWith('ja') ? 'ja' : 'en')
+let lang: Lang = (localStorage.getItem('u74-lang') as Lang) || 'en'
 let mode: Mode = 'short'
 let outLang: OutLang = lang
 let engine: Engine = (localStorage.getItem('u74-engine') as Engine) || 'small'
@@ -19,7 +19,7 @@ let pastedText = ''
 function render() {
   const ta = document.querySelector<HTMLTextAreaElement>('#text'); if (ta) pastedText = ta.value
   document.documentElement.lang = lang
-  document.title = `${STR.ja.title} / ${STR.en.title}`
+  document.title = STR[lang].title
   $('#app').innerHTML = `<main>
   <div class="top"><a href="https://gutsmcd-cmd.github.io/universe-74/">${t('portal')}</a>
     <span><button class="chip" data-l="en" aria-pressed="${lang === 'en'}">EN</button> <button class="chip" data-l="ja" aria-pressed="${lang === 'ja'}">日本語</button></span></div>
